@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Testing App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+        }
+
+        h1 {
+            color:brown;
+        }
+
+        #mouseArea {
+            width: 80%;
+            height: 300px;
+            background: rgb(111, 165, 169);
+            border: 2px solid rgb(40,157,165);
+            margin: 20px auto;
+            position: relative;
+            cursor: pointer;
+            border-radius: 40px;
+            color:white;
+        }
+
+        #result {
+            font-size: 20px;
+            margin: 20px;
+            color: rgb(61, 61, 61);
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: 1px solid rgb(7, 92, 98);
+            border-radius: 10px;
+            color:white;
+            font-size: 15px;
+            background-color: rgb(7,92,98);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Mouse Testing App</h1>
+
+    <div id="mouseArea"
+         onmousemove="TrackMouse(event)"
+         onmousedown="CheckClick(event)"
+         oncontextmenu="RightClick(event)">
+
+        <h3>Move or Click Your Mouse Here</h3>
+
+    </div>
+
+    <div id="result">
+        <p>Mouse X: <span id="x">0</span></p>
+        <p>Mouse Y: <span id="y">0</span></p>
+        <p>Left Clicks: <span id="left">0</span></p>
+        <p>Right Clicks: <span id="right">0</span></p>
+        <p>Mouse Movements: <span id="moves">0</span></p>
+        <p id="message">Waiting for mouse input...</p>
+    </div>
+
+    <button onclick="ResetApp()">Reset</button>
+
+    <script>
+
+        // Variables
+        let leftClicks = 0;
+        let rightClicks = 0;
+        let mouseMoves = 0;
+
+        // Track Mouse Position
+        function TrackMouse(event) {
+
+            let mouseX = event.offsetX;
+            let mouseY = event.offsetY;
+
+            document.getElementById("x").innerText = mouseX;
+            document.getElementById("y").innerText = mouseY;
+
+            mouseMoves++;
+
+            document.getElementById("moves").innerText = mouseMoves;
+        }
+
+        // Detect Left and Middle Clicks
+        function CheckClick(event) {
+
+            if (event.button === 0) {
+
+                leftClicks++;
+
+                document.getElementById("left").innerText = leftClicks;
+
+                document.getElementById("message").innerText =
+                    "Left Mouse Click Detected";
+
+            }
+        }
+
+        // Detect Right Click
+        function RightClick(event) {
+
+            event.preventDefault();
+
+            rightClicks++;
+
+            document.getElementById("right").innerText = rightClicks;
+
+            document.getElementById("message").innerText =
+                "Right Mouse Click Detected";
+        }
+
+        // Reset Application
+        function ResetApp() {
+
+            leftClicks = 0;
+            rightClicks = 0;
+            mouseMoves = 0;
+
+            document.getElementById("x").innerText = 0;
+            document.getElementById("y").innerText = 0;
+            document.getElementById("left").innerText = 0;
+            document.getElementById("right").innerText = 0;
+            document.getElementById("moves").innerText = 0;
+
+            document.getElementById("message").innerText =
+                "Waiting for mouse input...";
+        }
+
+    </script>
+
+</body>
+</html>
